@@ -1,0 +1,16 @@
+[
+  {
+    "id": "6a5e7578-64d5-4db3-a1f4-a67b158c10de",
+    "key": "project_type",
+    "value": "pnpm monorepo with Express + React",
+    "category": "project",
+    "timestamp": "2026-03-17T18:44:13.637Z"
+  },
+  {
+    "id": "f0a17d63-5a12-458d-a09c-ff33ad5d0fe6",
+    "key": "preferred_commands",
+    "value": "Use pnpm, not npm. Always run from workspace root.",
+    "category": "workflow",
+    "timestamp": "2026-03-17T18:45:56.377Z"
+  }
+]

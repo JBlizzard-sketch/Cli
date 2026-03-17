@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "Smooth entry animations for chat messages and status transitions"
+  "react-markdown": "Render markdown beautifully for AI responses"
+  "date-fns": "Formatting uptime and message timestamps cleanly"
+  "clsx": "Utility for constructing tailwind class names"
+  "tailwind-merge": "Utility for merging tailwind classes without conflicts"
+
+images: []
+
+notes:
+  - SSE connects to /api/events and expects a JSON-stringified SessionMessage object per event
+  - The API types are imported directly from the generated React Query schemas
+  - Uses GitHub-inspired aesthetic with dark mode defaults

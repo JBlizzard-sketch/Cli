@@ -1,0 +1,86 @@
+ I understand your frustration. Sometimes a local environment setup
+  can be more troublesome than it's worth when we could be focusing on
+  the actual development.
+
+
+  Here is a high-level prompt you can use with a third-party tool
+  (like v0.dev, Bolt.new, or Replit) to build a robust version of this
+  dashboard. Once you have the repository, just point me to it, and I
+  will handle the integration.
+
+  ---
+
+  Prompt for Dashboard Development
+
+  Objective: Build a real-time "AI Agent Command Center" that serves  
+  as a visual interface for a CLI-based coding assistant.
+
+
+  Core Features:
+   1. Real-Time Chat Interface:
+       * A clean, "GitHub-themed" chat UI.
+       * Support for different message types: user (text), gemini
+         (responses), work (status updates like "Running tests..."),
+         and output (raw terminal logs).
+       * Messages must persist across refreshes (load from a JSON file
+         or API).
+       * Real-time updates via Server-Sent Events (SSE) or WebSockets.
+
+
+   2. System Monitoring Sidebar:
+       * Live display of system health: OS version, CPU core count,
+         Memory usage (Total/Free), and Uptime.
+       * Polling interval of 10-15 seconds.
+
+
+   3. Command Execution Center:
+       * "Quick Action" buttons that send pre-defined CLI commands    
+         (e.g., npm run test, npm run lint) to the backend.
+       * A status indicator showing if the backend is currently "Busy"
+         or "Idle."
+
+
+   4. Backend Integration (Node.js/Express):
+       * An API endpoint (/cli?command=...) that executes shell       
+         commands using execa or child_process and logs the output.   
+       * An SSE endpoint (/events) to broadcast all activity (new     
+         messages, terminal output) to the frontend.
+       * A persistence layer that reads/writes all events to a        
+         session_history.json file.
+
+
+  Technical Stack:
+   * Frontend: React (Vite), Tailwind CSS (for modern aesthetics).
+   * Backend: Node.js (Express).
+   * Architecture: The frontend should be decoupled so it can run on
+     any port, but it must be configured to point to localhost:3001
+     for the API.
+
+  ---
+
+
+  How we will work with it:
+  Once you have this repo:
+   1. I will integrate the backend: I'll make sure the dashboard's
+      server is correctly triggering my internal CLI tools.
+   2. I will stream my "thoughts": I'll update the session log so you
+      can see my step-by-step reasoning in the dashboard while I work
+      here in the CLI.
+   3. One-Click Validation: You'll be able to click "Run Tests" on the
+      dashboard, and I'll see the results immediately in my context.
+
+
+  I've stopped the local servers to clear your ports. Let me know when
+  you're ready to connect the new interface!
+
+
+ ? for shortcuts
+──────────────────────────────────────────────────────────────────────
+ shift+tab to accept edits
+
+ - 1 GEMINI.md file
+ - 1 Background process
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ >   Type your message or @path/to/file
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ ~\...\Dashboard          no sandbox           /model Auto (Gemini 3) 

@@ -1,0 +1,341 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Gemini CLI Command Center API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: session
+    description: Session history and messaging
+  - name: system
+    description: System monitoring
+  - name: cli
+    description: CLI command execution
+  - name: memory
+    description: Persistent memory management
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /session/history:
+    get:
+      operationId: getSessionHistory
+      tags: [session]
+      summary: Get full session history
+      responses:
+        "200":
+          description: All session messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionHistoryResponse"
+
+  /session/message:
+    post:
+      operationId: postSessionMessage
+      tags: [session]
+      summary: Append a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostMessageRequest"
+      responses:
+        "201":
+          description: Message created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionMessage"
+
+  /session/clear:
+    delete:
+      operationId: clearSessionHistory
+      tags: [session]
+      summary: Clear session (preserves memory)
+      responses:
+        "200":
+          description: Cleared
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClearResponse"
+
+  /system/stats:
+    get:
+      operationId: getSystemStats
+      tags: [system]
+      summary: Live system statistics
+      responses:
+        "200":
+          description: System stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemStats"
+
+  /cli:
+    get:
+      operationId: executeCliCommand
+      tags: [cli]
+      summary: Execute a shell command
+      parameters:
+        - name: command
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Command result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CliCommandResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /memory:
+    get:
+      operationId: getMemory
+      tags: [memory]
+      summary: Get all persistent memory entries
+      responses:
+        "200":
+          description: Memory contents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryResponse"
+    post:
+      operationId: addMemoryEntry
+      tags: [memory]
+      summary: Add a memory entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddMemoryRequest"
+      responses:
+        "201":
+          description: Entry added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryEntry"
+
+  /memory/{id}:
+    delete:
+      operationId: deleteMemoryEntry
+      tags: [memory]
+      summary: Delete a memory entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClearResponse"
+
+  /memory/gemini-md:
+    get:
+      operationId: getGeminiMd
+      tags: [memory]
+      summary: Get GEMINI.md file contents
+      responses:
+        "200":
+          description: GEMINI.md contents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiMdResponse"
+    put:
+      operationId: updateGeminiMd
+      tags: [memory]
+      summary: Update GEMINI.md file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateGeminiMdRequest"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiMdResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    SessionMessage:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [user, gemini, work, output]
+        content:
+          type: string
+        timestamp:
+          type: string
+        sessionId:
+          type: string
+      required: [id, type, content, timestamp]
+
+    SessionHistoryResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/SessionMessage"
+        sessionId:
+          type: string
+        totalMessages:
+          type: integer
+      required: [messages, sessionId, totalMessages]
+
+    PostMessageRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [user, gemini, work, output]
+        content:
+          type: string
+        sessionId:
+          type: string
+      required: [type, content]
+
+    ClearResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    SystemStats:
+      type: object
+      properties:
+        os:
+          type: string
+        cpuCores:
+          type: integer
+        totalMemoryMb:
+          type: number
+        freeMemoryMb:
+          type: number
+        uptimeSeconds:
+          type: number
+      required: [os, cpuCores, totalMemoryMb, freeMemoryMb, uptimeSeconds]
+
+    CliCommandResponse:
+      type: object
+      properties:
+        command:
+          type: string
+        stdout:
+          type: string
+        stderr:
+          type: string
+        exitCode:
+          type: integer
+        success:
+          type: boolean
+      required: [command, stdout, stderr, exitCode, success]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    MemoryEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        key:
+          type: string
+        value:
+          type: string
+        category:
+          type: string
+        timestamp:
+          type: string
+      required: [id, key, value, timestamp]
+
+    MemoryResponse:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/MemoryEntry"
+        totalEntries:
+          type: integer
+      required: [entries, totalEntries]
+
+    AddMemoryRequest:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+        category:
+          type: string
+      required: [key, value]
+
+    GeminiMdResponse:
+      type: object
+      properties:
+        content:
+          type: string
+        exists:
+          type: boolean
+      required: [content, exists]
+
+    UpdateGeminiMdRequest:
+      type: object
+      properties:
+        content:
+          type: string
+      required: [content]
